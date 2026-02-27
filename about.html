@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас - PULSAR PC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(100, 100, 100, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(120, 120, 120, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: #cccccc;
+        }
+        
+        /* Навигация */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav a.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid #555;
+        }
+        
+        /* Основной контент */
+        .page-title {
+            font-size: 42px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* О компании */
+        .about-section {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            padding: 50px;
+            margin-bottom: 40px;
+            border: 1px solid #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .about-section h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+        
+        .about-section p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #ccc;
+        }
+        
+        /* Ценности */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .value-card {
+            background: rgba(50, 50, 50, 0.7);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #555;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: #888;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .value-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .value-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        /* Команда */
+        .team-section {
+            margin-top: 60px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .team-member {
+            background: rgba(50, 50, 50, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #555;
+        }
+        
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #ffffff;
+        }
+        
+        .team-member h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        
+        .team-member p {
+            color: #aaa;
+            font-size: 15px;
+        }
+        
+        /* Достижения */
+        .achievements {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(40, 40, 40, 0.6);
+            border-radius: 15px;
+            border: 1px solid #444;
+        }
+        
+        .achievement-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .achievement-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-text {
+            color: #ccc;
+            font-size: 16px;
+        }
+        
+        /* Призыв к действию */
+        .cta-section {
+            text-align: center;
+            padding: 50px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            margin-top: 50px;
+            border: 1px solid #444;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            color: #333;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Футер */
+        footer {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">PULSAR <span>PC</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html" class="active">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <h1 class="page-title">О компании PULSAR PC</h1>
+            <p class="page-subtitle">Мы создаем не просто компьютеры, а ключи к захватывающим игровым мирам и инструменты для творческой реализации</p>
+            
+            <section class="about-section">
+                <h2>Наша история</h2>
+                <p>PULSAR PC родился из страсти к технологиям и геймингу. Все началось в 2021 году, когда несколько друзей-энтузиастов решили превратить свое хобби в дело жизни. Мы начали с небольших сборок для знакомых, а сегодня — это одна из самых уважаемых компаний по сборке игровых компьютеров в Кыргызстане.</p>
+                
+                <p>За два с половиной года мы прошли путь от любительской мастерской до профессиональной компании, которая собрала более 500 компьютеров для геймеров, стримеров, дизайнеров и IT-специалистов по всему Кыргызстану.</p>
+                
+                <p>Название PULSAR символизирует пульсирующую энергию и мощь наших компьютеров. Мы действительно разрабатываем каждый компьютер как инженерный проект, тестируя, оптимизируя и доводя до совершенства.</p>
+            </section>
+            
+            <h2 style="text-align: center; color: #ffffff; margin: 50px 0 30px;">Наши ценности</h2>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">⚡</div>
+                    <h3>Максимальная производительность</h3>
+                    <p>Мы подбираем компоненты так, чтобы не было узких мест в системе. Каждый ПК оптимизирован для конкретных задач — будь то игры, рендеринг или стриминг.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🛡️</div>
+                    <h3>Надежность и гарантия</h3>
+                    <p>12 месяцев гарантии на всю технику — это наша уверенность в качестве. Мы используем только проверенные компоненты и тестируем каждую сборку 48 часов.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">💎</div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Нет готовых шаблонов — только индивидуальные решения. Мы выслушиваем ваши потребности, бюджет и предлагаем оптимальную конфигурацию.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Наши клиенты не остаются наедине с техникой. Консультации, помощь с настройкой, обновление драйверов — мы всегда на связи.</p>
+                </div>
+            </div>
+            
+            <div class="achievements">
+                <div class="achievement-item">
+                    <div class="achievement-number">500+</div>
+                    <div class="achievement-text">Собранных компьютеров</div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-number">24/7</div>
+                    <div class="achievement-text">Техническая поддержка</div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-number">12 мес</div>
+                    <div class="achievement-text">Гарантия на все сборки</div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-number">98%</div>
+                    <div class="achievement-text">Довольных клиентов</div>
+                </div>
+            </div>
+            
+            <section class="team-section">
+                <h2 style="text-align: center; color: #ffffff; margin-bottom: 40px;">Наша команда</h2>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">🔧</div>
+                        <h4>Асыл</h4>
+                        <p>Главный инженер</p>
+                        <p style="margin-top: 10px; font-size: 14px;">10 лет опыта в сборке ПК, специалист по охлаждению и разгону</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">🎮</div>
+                        <h4>Дмитрий</h4>
+                        <p>Игровой консультант</p>
+                        <p style="margin-top: 10px; font-size: 14px;">Профессиональный геймер, знает какие компоненты нужны для любой игры</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">💻</div>
+                        <h4>Канышай</h4>
+                        <p>Менеджер по продажам</p>
+                        <p style="margin-top: 10px; font-size: 14px;">Подберет для вас лучший компьютер, сделает заказ и оформит доставку</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cta-section">
+                <h2 style="color: #ffffff; margin-bottom: 20px;">Готовы к апгрейду?</h2>
+                <p style="color: #ccc; max-width: 700px; margin: 0 auto;">Присоединяйтесь к сообществу геймеров, которые уже играют на компьютерах от PULSAR PC. Давайте создадим ваш идеальный ПК вместе!</p>
+                <a href="contacts.html" class="cta-button">Связаться с нами</a>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2023 PULSAR PC. Все права защищены. Игровые решения в Кыргызстане.</p>
+            <p style="margin-top: 10px;">PULSAR PC — это больше, чем просто сборка компьютеров. Это сообщество.</p>
+        </footer>
+    </div>
+</body>
+</html>

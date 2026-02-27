@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - PULSAR PC</title>
+    <style>
+        /* Основные стили, как на главной странице */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(100, 100, 100, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(120, 120, 120, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: #cccccc;
+        }
+        
+        /* Навигация */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        nav a.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid #555;
+        }
+        
+        /* Основной контент страницы контактов */
+        .page-title {
+            font-size: 42px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Блок с информацией о компании */
+        .company-info {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .company-info h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+        
+        .company-info p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #ccc;
+        }
+        
+        .highlight {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ffffff;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .highlight p {
+            color: #ffffff;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+        
+        .guarantee-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Блок с контактами */
+        .contact-details {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .contact-details h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(50, 50, 50, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border: 1px solid #666;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 24px;
+            color: #ffffff;
+        }
+        
+        .contact-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+        
+        .contact-text p {
+            color: #aaa;
+            font-size: 16px;
+        }
+        
+        .contact-text a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .contact-text a:hover {
+            color: #cccccc;
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(50, 50, 50, 0.9);
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 22px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #555;
+        }
+        
+        .social-link:hover {
+            background: linear-gradient(90deg, #ffffff, #aaaaaa);
+            color: #333;
+            transform: translateY(-5px);
+            border-color: #fff;
+        }
+        
+        /* Футер */
+        footer {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">PULSAR <span>PC</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html" class="active">Контакты</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <h1 class="page-title">Свяжитесь с нами</h1>
+            <p class="page-subtitle">Есть вопросы или хотите заказать игровой ПК? Наша команда всегда на связи и готова помочь вам с выбором идеальной конфигурации для игр, работы или творчества.</p>
+            
+            <div class="contact-container">
+                <section class="company-info">
+                    <h2>Наша компания</h2>
+                    <p>Добро пожаловать в PULSAR PC — место, где рождаются высокопроизводительные игровые решения! Мы — команда энтузиастов и профессионалов, которые живут технологиями и понимают, что значит быть геймером.</p>
+                    
+                    <p>Уже <strong>более двух лет</strong> мы помогаем игрокам Кыргызстана обрести идеальных игровых компаньонов. За это время мы собрали и поставили более 500 компьютеров, каждый из которых стал центром захватывающих игровых вселенных для наших клиентов.</p>
+                    
+                    <div class="highlight">
+                        <p>Мы гордимся тем, что не просто продаем компьютеры — мы создаем индивидуальные решения, которые полностью соответствуют потребностям и бюджету каждого клиента.</p>
+                    </div>
+                    
+                    <p>Наш опыт и внимание к деталям позволяют нам предлагать только проверенные компоненты от ведущих мировых производителей. Мы тщательно тестируем каждую сборку, чтобы обеспечить максимальную производительность и стабильность в любых, даже самых требовательных играх.</p>
+                    
+                    <p>Мы понимаем, что инвестиция в игровой компьютер — это важно, поэтому предлагаем <strong>расширенную гарантию 12 месяцев на всю технику</strong>. Это не просто обещание, а наша уверенность в качестве сборки и используемых компонентов.</p>
+                    
+                    <div class="guarantee-badge">Гарантия 12 месяцев на всю технику</div>
+                </section>
+                
+                <section class="contact-details">
+                    <h2>Контактная информация</h2>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/996555012731" target="_blank">+996 (553) 001-537</a></p>
+                            <p>Быстрые ответы, консультация и оформление заказов</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📸</div>
+                        <div class="contact-text">
+                            <h3>Instagram</h3>
+                            <p><a href="https://instagram.com/pulsarpc.kg" target="_blank">@pulsarpc.kg</a></p>
+                            <p>Следите за новыми сборками, акциями и игровыми новостями</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-text">
+                            <h3>Время работы</h3>
+                            <p>Пн-Пт: 9:00 - 19:00</p>
+                            <p>Сб-Вс: 10:00 - 18:00</p>
+                            <p>Консультации и поддержка ежедневно</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>География работы</h3>
+                            <p>Весь Кыргызстан</p>
+                            <p>Доставка по Бишкеку и регионам</p>
+                            <p>Самовывоз доступен по договоренности</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px; color: #ffffff;">Мы в социальных сетях</h3>
+                    <div class="social-links">
+                        <a href="https://instagram.com/pulsarpc.kg" class="social-link" target="_blank">📸</a>
+                        <a href="https://wa.me/996555808147" class="social-link" target="_blank">💬</a>
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📧</a>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 PULSAR PC. Все права защищены. Специалисты по игровым компьютерам в Кыргызстане.</p>
+            <p style="margin-top: 10px;">Сайт разработан для демонстрации конфигураций ПК и контактной информации.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Простой скрипт для плавного скролла
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

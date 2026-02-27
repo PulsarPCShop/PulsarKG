@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P U L S A R PC - Отзывы клиентов</title>
+    <style>
+        /* ===== СЕРО-БЕЛАЯ ТЕМА ===== */
+        
+        /* Основной фон - градиент */
+        body {
+            background: linear-gradient(135deg, #2c2c2c 0%, #000000 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        /* Контейнер */
+        .reviews-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+        
+        /* Заголовок */
+        .page-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+        
+        /* Карточка отзыва - СВЕТЛАЯ */
+        .review-card {
+            background: #2c2c2c;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Шапка отзыва */
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* Аватар */
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #808080, #404040);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Имя */
+        .review-name {
+            font-weight: bold;
+            color: #bdbebd;
+            font-size: 18px;
+        }
+        
+        .review-date {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Звезды */
+        .review-stars {
+            color: #ffaa00;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        
+        /* Текст отзыва */
+        .review-text {
+            color: #d3d3d3;
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+		.no-reviews {
+		background: linear-gradient(135deg, #808080, #404040);
+		color: #bdbebd;
+		}
+        /* Ячейка фото */
+        .photo-slot {
+            width: 100%;
+            height: 100px;
+            background: #f0f0f0;
+            border: 2px dashed #aaa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Подпись под фото */
+        .photo-label {
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        /* Кнопка "Назад" */
+        .back-to-shop {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #505050;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+        
+        /* Хедер */
+        #header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #3f3f3f;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: px solid #ccc;
+        }
+        
+        #header h1 {
+            color: #333;
+            margin: 0;
+        }
+        
+        #header p {
+            color: #3f3f3f;
+            margin: 5px 0 0;
+        }
+        
+        /* Футер */
+        footer {
+            background: #3f3f3f;
+            color: #3f3f3f;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #ccc;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .footer-info a {
+            color: #3f3f3f;
+        }
+        
+        .home-btn {
+            display: inline-block;
+            background: #505050;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        /* Логотип */
+        .corner-logo {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            opacity: 0.2;
+            z-index: 999;
+        }
+        
+        /* Пустые отзывы */
+        .no-reviews {
+            text-align: center;
+            color: #555;
+            padding: 30px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<img src="imgs/logo.png" alt="PULSAR PC" class="corner-logo" id="cornerLogo">
+
+<header id="header">
+    <h1>PULSAR PC</h1>
+    <p>Отзывы наших клиентов</p>
+</header>
+
+<!-- Полноэкранный режим -->
+<div class="fullscreen-overlay" id="fullscreenOverlay">
+    <button class="close-btn" onclick="closeFullscreen()">×</button>
+    <button class="nav-btn prev-btn" onclick="changeImage(-1)">‹</button>
+    <img class="fullscreen-image" id="fullscreenImage" src="" alt="Полноэкранное фото">
+    <button class="nav-btn next-btn" onclick="changeImage(1)">›</button>
+    <div class="image-counter" id="imageCounter">1 / 1</div>
+</div>
+
+<div class="reviews-container">
+    <h2 class="page-title">📝 Отзывы клиентов</h2>
+    
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">User</div>
+            <div>
+                <div class="review-name">User</div>
+                <div class="review-date">23:19 15 января 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            Понравился комп спасибо все четко
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot" onclick="openFullscreen('https://images.unsplash.com/photo-1547082299-de196ea013d6?w=800&fit=crop')">
+                <img src="img\o1.jpg" 
+                     alt="Компьютер пользователя">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">User</div>
+            <div>
+                <div class="review-name">User</div>
+                <div class="review-date">21:32 14 Мая 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+           спасибо, красивый комп
+        </p>
+        <div class="photo-slot" onclick="openFullscreen('img\o2.jpg')">
+           <img src="img\o2.jpg">
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">S</div>
+            <div>
+                <div class="review-name">samsa</div>
+                <div class="review-date">14:50 14 марта 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            респект все сделали быстро
+        </p>
+        <div class="photo-slot" onclick="openFullscreen('img\o3.jpg')">
+           <img src="img\o3.jpg">
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">A</div>
+            <div>
+                <div class="review-name">Арай</div>
+                <div class="review-date">00:52 11 апрель 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">
+            норм.
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o7.jpg" alt=""></div>
+            </div>
+            <div class="photo-slot">
+                <div><img src="img\o8.jpg" alt=""></div>
+            </div>
+            <div class="photo-slot">
+                <div>Фото 3</div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+    <!-- Отзыв 4 с фото -->
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">User</div>
+            <div>
+                <div class="review-name">User</div>
+                <div class="review-date">17:13 03 декабря 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★☆☆☆☆</div>
+        <p class="review-text">
+           задержали мой компьютер доставщики отстой не покупайте
+        </p>
+        <div class="review-photos">
+            <!-- ВАМ НУЖНО ЗАГРУЗИТЬ ФОТО СЮДА -->
+            <div class="photo-slot">
+                <div>Фото 1</div>
+            </div>
+            <div class="photo-slot">
+                <div>Фото 2</div>
+            </div>
+            <div class="photo-slot">
+                <div>Фото 3</div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+    <!-- Отзыв 5 с фото -->
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">User</div>
+            <div>
+                <div class="review-name">User</div>
+                <div class="review-date">10:30 25 ноября 2024</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            Заебись 
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o6.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div>
+                <div class="review-name">Абдурахман</div>
+                <div class="review-date">14:07 23 января 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★☆☆☆</div>
+        <p class="review-text">
+            Отказались делать скидку
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o13.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+                <div><img src="img\o14.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+                <div>Фото 3</div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+    
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">УХ</div>
+            <div>
+                <div class="review-name">узбек ходжи</div>
+                <div class="review-date">07:14 15 января 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            кампютр якши еканг
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o11.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+            <div><img src="img\o12.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+	
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">Г</div>
+            <div>
+                <div class="review-name">ГЕЙ</div>
+                <div class="review-date">22:54 22 декабря 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            топчик
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o16.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+            <div><img src="img\o15.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+	
+  <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">D</div>
+            <div>
+                <div class="review-name">donk666</div>
+                <div class="review-date">18:37 14 Август 2025</div>
+            </div>
+        </div>
+		
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+           cэкономил на шавуху)) спасибо!
+        </p>
+        <div class="photo-slot" onclick="openFullscreen('img\o2.jpg')">
+           <img src="img\o29.jpg">
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">R</div>
+            <div>
+                <div class="review-name">Rasulov</div>
+                <div class="review-date">20:18 17 ноября 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        я чуть чуть вах*** слишком дешево за такое качество 
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o22.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+            <div><img src="" alt=""></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+	
+  <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">R</div>
+            <div>
+                <div class="review-name">Russ</div>
+                <div class="review-date">19:43 24 август 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+		👌
+        </p>
+        <div class="photo-slot" onclick="openFullscreen('img\o24.jpg')">
+           <img src="img\o24.jpg">
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+  <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">NN</div>
+            <div>
+                <div class="review-name">Nurs</div>
+                <div class="review-date">17:23 11 октябрь 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        </p>
+        <div class="photo-slot" onclick="openFullscreen('img\o25.jpg')">
+           <img src="img\o25.jpg">
+            <div class="">
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+
+<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">S</div>
+            <div>
+                <div class="review-name">Sabyrovvv</div>
+                <div class="review-date">10:03 14 июль 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        менеджер добрый дал поиграть перед покупкой  пасибо
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o21.jpg" alt="Фото 1"></div>
+            </div>
+            <div class="photo-slot">
+            
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+		
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div>
+                <div class="review-name">Aziz</div>
+                <div class="review-date">13:19 14 декабря 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+           Cупер 
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o17.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+  
+  <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">А</div>
+            <div>
+                <div class="review-name">Aрс</div>
+                <div class="review-date">17:38 18 ноября 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        весь сетапчик собрал ваще кайф благодарю за Мониторы
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o20.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>
+  
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">ZX</div>
+            <div>
+                <div class="review-name">zxcghoul</div>
+                <div class="review-date">15:34 1 декабря 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">
+        Лучший магазин   
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o18.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>  
+    
+		<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">АЗ</div>
+            <div>
+                <div class="review-name">Антон Злыднев</div>
+                <div class="review-date">11:09 2 сентября 2025</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        брал для сына. Парень очень вежливый все обьяснил буду приходить еще спасибо   
+        </p>
+        <div class="review-photos">
+            <div class="photo-slot">
+                <div><img src="img\o19.jpg" alt="Фото 1"></div>
+            </div>
+        </div>
+        <div class="photo-label">PULSAR PC</div>
+    </div>  
+	
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">МИ</div>
+            <div>
+                <div class="review-name">Марина И</div>
+                <div class="review-date">19:44 8 декабря 2024</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+            Приобрела для домашнего использования. Компьютер работает 
+            быстро тихо,  менеджеры вежливые рекомендую и процветания вашей компании!
+         </p>
+    </div>
+    
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">ME</div>
+            <div>
+                <div class="review-name">mers E 5,5</div>
+                <div class="review-date">16:56 7 декабря 2024</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        
+         </p>
+    </div>
+	
+    <div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">Ж</div>
+            <div>
+                <div class="review-name">Жабкаыы</div>
+                <div class="review-date">10:30 25 ноября 2024</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">
+            Купил за 30тыс компьютер 2 дня задержалась в доставке брал для игр играется очень даже хорошо спсасибо 
+        </p>
+    </div>
+    
+	<div class="review-card">
+        <div class="review-header">
+            <div class="review-avatar">M</div>
+            <div>
+                <div class="review-name">Marlen</div>
+                <div class="review-date">14:27 3 декабря 2024</div>
+            </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        
+         </p>
+    </div>
+	
+    <div class="review-card">
+        <p>Здесь будут отображаться отзывы наших клиентов.</p>
+        <p>Купили у нас компьютер? Оставьте свой отзыв!</p>
+    </div>
+    <div class="back-to-shop">
+        <a href="index.html" class="back-btn">
+            <span>←</span> Вернуться в магазин
+        </a>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <p style="color: white; text-align: left; margin-left: 20px;">Связь: PULSAR_kg@company.com Телефон: +996 (555) 80-81-47 </p> 
+            <p style="color: white; text-align: left; margin-left: 20px;"> © 2025 Компания "ОсОО PULSAR PC.kg". Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Полноэкранный режим для фото
+    let currentImages = [];
+    let currentIndex = 0;
+    
+    // Получаем элементы
+    const overlay = document.getElementById('fullscreenOverlay');
+    const fullscreenImage = document.getElementById('fullscreenImage');
+    const imageCounter = document.getElementById('imageCounter');
+    const closeBtn = document.querySelector('.close-btn');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    
+    // Функция открытия полноэкранного режима
+    function openFullscreen(images, index) {
+        if (!images || images.length === 0) return;
+        
+        currentImages = images;
+        currentIndex = index;
+        
+        fullscreenImage.src = currentImages[currentIndex];
+        imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // Функция закрытия
+    function closeFullscreen() {
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        fullscreenImage.src = '';
+    }
+    
+    // Переключение изображений
+    function changeImage(direction) {
+        if (currentImages.length === 0) return;
+        
+        currentIndex += direction;
+        
+        if (currentIndex < 0) {
+            currentIndex = currentImages.length - 1;
+        } else if (currentIndex >= currentImages.length) {
+            currentIndex = 0;
+        }
+        
+        fullscreenImage.src = currentImages[currentIndex];
+        imageCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+    }
+    
+    // Назначаем обработчики на кнопки
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeFullscreen);
+    }
+    
+    if (prevBtn) {
+        prevBtn.addEventListener('click', function() { changeImage(-1); });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function() { changeImage(1); });
+    }
+    
+    // Закрытие по клику на фон
+    if (overlay) {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                closeFullscreen();
+            }
+        });
+    }
+    
+    // Навигация с клавиатуры
+    document.addEventListener('keydown', function(e) {
+        if (!overlay || overlay.style.display !== 'flex') return;
+        
+        if (e.key === 'Escape') {
+            closeFullscreen();
+        } else if (e.key === 'ArrowLeft') {
+            changeImage(-1);
+        } else if (e.key === 'ArrowRight') {
+            changeImage(1);
+        }
+    });
+    
+    // Инициализация кликов по фото - ИСПРАВЛЕННАЯ ВЕРСИЯ
+    document.addEventListener('DOMContentLoaded', function() {
+        // Находим все фото-слоты
+        const photoSlots = document.querySelectorAll('.photo-slot');
+        
+        photoSlots.forEach((slot, index) => {
+            slot.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Находим родительскую карточку
+                const reviewCard = this.closest('.review-card');
+                if (!reviewCard) return;
+                
+                // Собираем все изображения в этой карточке
+                const images = [];
+                const allSlots = reviewCard.querySelectorAll('.photo-slot');
+                
+                allSlots.forEach(s => {
+                    const img = s.querySelector('img');
+                    if (img && img.src) {
+                        images.push(img.src);
+                    }
+                });
+                
+                // Находим индекс текущего изображения
+                const currentImg = this.querySelector('img');
+                if (!currentImg) return;
+                
+                const currentIndex = images.indexOf(currentImg.src);
+                
+                // Открываем полноэкранный режим
+                openFullscreen(images, currentIndex);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

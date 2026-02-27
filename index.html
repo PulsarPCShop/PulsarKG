@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head> 		    // Че в код зашел уебан ?
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSAR PC - Магазин компьютеров</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+    .corner-logo {
+        position: fixed;
+        top: 20px;
+        right: -80px;
+        width: 600px; 
+        height: auto;
+        opacity: 0.1; 
+        z-index: 999;
+        pointer-events: none; 
+        transition: opacity 2s ease;
+    }
+
+    .corner-logo:hover {
+        opacity: 0.3;
+    }
+
+    .corner-logo.hide {
+        opacity: 0.02;
+        transition: opacity 0.3s ease;
+    }
+</style>
+
+<img src="imgs/logo.png" alt="PULSAR PC" class="corner-logo" id="cornerLogo">
+
+<script>
+    let lastScroll = 0;
+    const cornerLogo = document.getElementById('cornerLogo');
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            cornerLogo.classList.remove('hide');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > 150) {
+            // Скроллим вниз - скрываем
+            cornerLogo.classList.add('hide');
+        } else if (currentScroll < lastScroll) {
+            // Скроллим вверх - показываем
+            cornerLogo.classList.remove('hide');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+</body>
+<header id="header">
+    <nav class="navbar">
+        <div class="logo">
+            <h1>PULSAR PC</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Главная</a></li>
+            <li><a href="components.html" class="nav-link">Компоненты</a></li>
+            <li><a href="about.html" class="nav-link">О компании</a></li>
+            <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+        </ul>
+    </nav>
+    
+</header>
+
+<div class="container">
+    <section id="home" class="section">
+       <h1 style="font-size: 3.5rem;">PULSAR PC</h1>
+    <p style="font-size: 2.7rem;">Готовые Сборки для многих задач</p>
+        <div class="cards-grid">
+
+        </div>
+    </section>
+</div>
+
+<div class="container">
+   
+   <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc1-20k.jpg" alt="Игровой компьютер">
+        </div>
+        <h3>Игровой компьютер - Storm Silence</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3-9100F<br>
+            Видеокарта: GTX 1050ti 4GB<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 20,000 сом
+        </p>
+
+        <div class="price">		<s>24.000сом</s> 20,000 Сом ! </div>
+        <a href="buy.html?id=1"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\18k.jpg" alt="PC Gold Strange">
+        </div>
+        <h3>PC Gold Strange</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3-8100F<br>
+            Видеокарта: GTX 1060 6GB<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 23,500 сом
+        </p>
+        <div class="price"> <s>24.000сом</s> 19,500 Сом</div>
+        <a href="buy.html?id=2"><button>Купить сейчас</button></a>
+    </div>
+
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc3-24k.jpg" alt="PC GEN - Z">
+        </div>
+        <h3> PC GEN - Z</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i5-12100F<br>
+            Видеокарта: GTX 1660 ti<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 36,900сом
+        </p>
+				
+        <div class="price"> <s>30.000сом</s> 26,500 Сом</div>
+        <a href="buy.html?id=3"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc2-19k.jpg" alt="Ghost Warrior PC">
+        </div>
+        <h3> Ghost Warrior PC</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3 9100F<br>
+            Видеокарта: GTX 1050 ti<br>
+            Оперативная память: 8GB DDR4<br>
+            цена всего комплекта 19,000 сом
+        </p>
+        <div class="price"> <s>22.000сом</s> 16,000 Сом</div>
+        <a href="buy.html?id=4"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc4-34k.jpg" alt="Pro Gaming">
+        </div>
+        <h3>Ultra Pro Gaming</h3>
+        <p class="product-specs">
+            Процессор: AMD Ryzen5 5600<br>
+            Видеокарта: Radeon RX 6600 xt<br>
+            Оперативная память: 16GB DDR5 RGB<br>
+            цена всего комплекта 40.000 сом
+        </p>
+        <div class="price"> <s>42.000сом</s> 36,800 Сом</div>
+        <a href="buy.html?id=5"><button>Купить сейчас</button></a>
+    </div>
+	
+	    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc14.jpg" alt="Pro Gaming">
+        </div>
+        <h3>Ultra Pro Gaming</h3>
+        <p class="product-specs">
+            Процессор: Intel Core I5-10400F<br>
+            Видеокарта: Gigabyte 1660 ti <br>
+            Оперативная память: 16GB DDR4 RGB<br>
+            цена всего комплекта 28.750 сом
+        </p>
+        <div class="price"> <s>38.000сом</s> 28,750 Сом</div>
+        <a href="buy.html?id=14"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc6.jpg" alt="PC Titan Xtreme">
+        </div>
+        <h3>PC Titan Fusion</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3-10100F<br>
+            Видеокарта: Gtx 1660ti 6gb<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 34.800 сом
+        </p>
+        <div class="price"> <s>31.200сом</s> 28.999 Сом</div>
+        <a href="buy.html?id=6"><button>Купить сейчас</button></a>
+    </div>
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc7.jpg" alt="Quantum Gaming PC">
+        </div>
+        <h3>Phoenix Gaming PC</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i5-12400F<br>
+            Видеокарта: RTX 3060 8GB<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 52,000 сом
+        </p>
+        <div class="price"> <s>54.000сом</s> 48,000 Сом</div>
+        <a href="buy.html?id=7"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc8.jpg" alt="Neon Storm PC">
+        </div>
+        <h3>Neon Storm PC</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i7-12700kf<br>
+            Видеокарта: RTX 4070ti Super 12GB<br>
+            Оперативная память: 32GB DDR4 RGB<br>
+            цена всего комплекта 72,000 сом
+        </p>
+        <div class="price"> <s>75.000сом</s> 64,500 Сом</div>
+        <a href="buy.html?id=8"><button>Купить сейчас</button></a>
+    </div>
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc9.jpg" alt="Cyber Phantom">
+        </div>
+        <h3>Cyber Phantom</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3 12100F<br>
+            Видеокарта: GTX 1660 ti 6gb<br>
+            Оперативная память: 16GB DDR4<br>
+            цена всего комплекта 32,000 сом
+        </p>
+        <div class="price"> <s>32.400сом</s> 28,000 Сом</div>
+        <a href="buy.html?id=9"><button>Купить сейчас</button></a>
+    </div>
+
+
+    <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc10.jpg" alt="Budget Gamer">
+        </div>
+        <h3>Currown Gamer PC</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i3-10100F<br>
+            Видеокарта: AMD Rx 570 4gb<br>
+            Оперативная память: 16GB DDR4<br>
+            цена за системник 17,400 сом
+        </p>
+        <div class="price"> <s>20.800сом</s> 17,400 Сом</div>
+        <a href="buy.html?id=10"><button>Купить сейчас</button></a>
+    </div>
+
+   <div class="card">
+        <div class="card-image">
+            <img src="imgs\pc11.jpg" alt="Budget Gamer">
+        </div>
+        <h3>Full Ready Gaming</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i5 12400F<br>
+            Видеокарта: RTX 3060 12Gb GDDR6<br>
+            Оперативная память: 32Gb DDR4<br>
+            цена за системник 33,900 сом
+        </p>
+        <div class="price"> <s>43.500сом</s> 38,400 Сом</div>
+        <a href="buy.html?id=11"><button>Купить сейчас</button></a>
+    </div>
+	
+	<div class="card">
+        <div class="card-image">
+            <img src="imgs\pc12.jpg" alt="Budget Gamer">
+        </div>
+        <h3>Blue Monster</h3>
+        <p class="product-specs">
+            Процессор: Intel Core i5 12400F<br>
+            Видеокарта: RTX 3060 12Gb GDDR6<br>
+            Оперативная память: 32Gb DDR4<br>
+            цена за системник 33,900 сом
+        </p>
+        <div class="price"> <s>44.000сом</s> 36,300 Сом</div>
+        <a href="buy.html?id=12"><button>Купить сейчас</button></a>
+    </div>
+	
+	<div class="card">
+        <div class="card-image">
+            <img src="imgs\pc13.jpg" alt="Budget Gamer">
+        </div>
+        <h3>Azure Ghost X</h3>
+        <p class="product-specs">
+            Процессор: Ryzen 5 5600X<br>
+            Видеокарта: Gigabyte RTX 3060 TI<br>
+            Оперативная память: 16Gb DDR4<br>
+            цена за системник 31,700 сом
+        </p>
+        <div class="price"> <s>46.800сом</s> 38,400 Сом</div>
+        <a href="buy.html?id=13"><button>Купить сейчас</button></a>
+    </div>
+	
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <p>Связь: <a href="mailto:PULSAR_kg@company.com">PULSAR_kg@company.com</a> | Телефон: +996 (555) 80-81-47</p>
+            <p>© 2024 Компания "ОсОО PULSAR PC.kg". Все права защищены.</p>
+            <p>Разработка сайта: By PULSAR PC company</p>
+        </div>	
+        
+        <div class="footer-buttons1">
+            <a href="otz.html" class="review-btn" style="padding: 20px 40px; font-size: 20px; width: 500px; height: 70px;">
+                <span class="btn-icon"></span>
+                Отзывы клиентов
+      
+     		</a>
+		<div class="footer-buttons2" onclick="location.href='https://www.instagram.com/pvlsar_pc';" style="cursor: pointer;">
+		<img src="imgs/instagram.png" alt="instagram">
+		<span>Мы в Instagram</span>
+		</div>	
+    </div>
+</footer>
+
+<script>
+    let lastScroll = 0;
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            header.classList.remove('hide');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > 150) {
+            // Скролл
+            header.classList.add('hide');
+        } else if (currentScroll < lastScroll) {
+            header.classList.remove('hide');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+</body>
+</html>

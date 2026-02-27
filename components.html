@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC L.A.B - Комплектующие и периферия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #header {
+            background-color: #000000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        #header h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        #header p {
+            color: #cccccc;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 140px auto 50px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            width: 300px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a2a2a;
+            padding: 15px;
+        }
+
+        .card-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin: 15px;
+            color: #ffffff;
+            min-height: 50px;
+        }
+
+        .product-specs {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin: 0 15px 15px;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #4CAF50;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 10px 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .old-price {
+            color: #888;
+            text-decoration: line-through;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .card button {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: calc(100% - 30px);
+            margin: 15px;
+        }
+
+        .card button:hover {
+            background: linear-gradient(to bottom, #45a049, #3d8b40);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-title {
+            width: 100%;
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4CAF50;
+            color: #ffffff;
+        }
+
+        .category-title:first-child {
+            margin-top: 0;
+        }
+
+        .discount-badge {
+            background: #ff4444;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 40px 20px;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-info p {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-info a {
+            color: #4CAF50;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-info a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .footer-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .review-btn, .home-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ffffff, #f5f5f5);
+            color: #333 !important;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .review-btn:hover, .home-btn:hover {
+            background: linear-gradient(135deg, #f8f8f8, #e8e8e8);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            color: #000 !important;
+        }
+
+        .review-btn:active, .home-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-icon {
+            font-size: 18px;
+        }
+
+        .review-btn {
+            background: linear-gradient(135deg, #FFD700, #FFC107);
+            border-color: #FFC107;
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white !important;
+            border-color: #1976D2;
+        }
+
+        .home-btn:hover {
+            background: linear-gradient(135deg, #1976D2, #1565C0);
+            color: white !important;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: #1e1e1e;
+            color: #4CAF50;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .back-btn:hover {
+            background-color: #252525;
+            color: #45a049;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 140px auto 30px;
+                padding: 15px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .footer-buttons {
+                align-items: center;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .review-btn, .home-btn {
+                width: 100%;
+            }
+        }
+    </style>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+    <h1>PULSAR PC</h1>
+    <p>Комплектующие и периферия со скидкой -18%</p>
+</header>
+
+<div class="container">
+    <!-- Раздел: Видеокарты -->
+    <h2 class="category-title">🎮 Видеокарты</h2>
+    
+    <!-- Видеокарта 1 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Rtx4060.jpg" alt="RTX 4060">
+        </div>
+        <h3>NVIDIA GeForce RTX 4060 8GB</h3>
+        <p class="product-specs">
+            Память: 8GB GDDR6<br>
+            Разъемы: DisplayPort, HDMI<br>
+            Рекомендуемый БП: 500W<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶3̶8̶,̶5̶0̶0̶  31,570 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=101"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Видеокарта 2 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/rx7700.jpg" alt="RX 7600">
+        </div>
+        <h3>AMD Radeon RX 7600 8GB</h3>
+        <p class="product-specs">
+            Память: 8GB GDDR6<br>
+            Разъемы: DisplayPort, HDMI<br>
+            Рекомендуемый БП: 550W<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶3̶2̶,̶0̶0̶0̶  26,240 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=102"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Видеокарта 3 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/3060.jpg" alt="RTX 3060">
+        </div>
+        <h3>NVIDIA GeForce RTX 3060 12GB</h3>
+        <p class="product-specs">
+            Память: 12GB GDDR6<br>
+            Разъемы: DisplayPort, HDMI<br>
+            Рекомендуемый БП: 550W<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶3̶5̶,̶0̶0̶0̶  28,700 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=103"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Видеокарта 4 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/RX6600.jpg" alt="RX 6600 XT">
+        </div>
+        <h3>AMD Radeon RX 6600 XT 8GB</h3>
+        <p class="product-specs">
+            Память: 8GB GDDR6<br>
+            Разъемы: DisplayPort, HDMI<br>
+            Рекомендуемый БП: 500W<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶2̶8̶,̶0̶0̶0̶  22,960 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=104"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Видеокарта 5 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/1660super.jpg" alt="GTX 1660 Super">
+        </div>
+        <h3>NVIDIA GeForce GTX 1660 Super 6GB</h3>
+        <p class="product-specs">
+            Память: 6GB GDDR6<br>
+            Разъемы: DisplayPort, HDMI, DVI<br>
+            Рекомендуемый БП: 450W<br>
+            Гарантия: 24 месяца
+        </p>
+        <div class="price"> ̶2̶2̶,̶0̶0̶0̶  18,040 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=105"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Раздел: Оперативная память -->
+    <h2 class="category-title">🧠 Оперативная память</h2>
+    
+    <!-- Оперативка 1 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Corsair16.jpg" alt="DDR5 16GB">
+        </div>
+        <h3>Corsair Vengeance RGB DDR5 16GB 6000MHz</h3>
+        <p class="product-specs">
+            Тип: DDR5<br>
+            Объем: 16GB (2x8GB)<br>
+            Частота: 6000MHz<br>
+            Тайминги: CL36
+        </p>
+        <div class="price"> ̶1̶1̶,̶5̶0̶0̶  9,430 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=201"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Оперативка 2 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/kingston32.jpg" alt="DDR4 32GB">
+        </div>
+        <h3>Kingston Fury Beast DDR4 32GB 3200MHz</h3>
+        <p class="product-specs">
+            Тип: DDR4<br>
+            Объем: 32GB (2x16GB)<br>
+            Частота: 3200MHz<br>
+            Тайминги: CL16
+        </p>
+        <div class="price"> ̶9̶,̶8̶0̶0̶  8,036 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=202"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Оперативка 3 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/predator32.jpg" alt="DDR4 16GB">
+        </div>
+        <h3>HyperX Predator DDR4 16GB 3600MHz</h3>
+        <p class="product-specs">
+            Тип: DDR4<br>
+            Объем: 16GB (2x8GB)<br>
+            Частота: 3600MHz<br>
+            Тайминги: CL17
+        </p>
+        <div class="price"> ̶7̶,̶2̶0̶0̶  5,904 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=203"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Оперативка 4 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/gskill32.jpg" alt="DDR5 32GB">
+        </div>
+        <h3>G.Skill Trident Z5 RGB DDR5 32GB 6400MHz</h3>
+        <p class="product-specs">
+            Тип: DDR5<br>
+            Объем: 32GB (2x16GB)<br>
+            Частота: 6400MHz<br>
+            Тайминги: CL32
+        </p>
+        <div class="price"> ̶1̶8̶,̶0̶0̶0̶  14,760 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=204"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Оперативка 5 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/balistiks8.jpg" alt="DDR4 8GB">
+        </div>
+        <h3>Crucial Ballistix DDR4 8GB 3200MHz</h3>
+        <p class="product-specs">
+            Тип: DDR4<br>
+            Объем: 8GB<br>
+            Частота: 3200MHz<br>
+            Тайминги: CL16
+        </p>
+        <div class="price"> ̶3̶,̶5̶0̶0̶  2,870 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=205"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Раздел: Накопители -->
+    <h2 class="category-title">💾 Накопители</h2>
+    
+    <!-- Накопитель 1 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Samsung.jpg" alt="NVMe 1TB">
+        </div>
+        <h3>Samsung 980 PRO NVMe M.2 1TB</h3>
+        <p class="product-specs">
+            Тип: NVMe PCIe 4.0<br>
+            Объем: 1TB<br>
+            Скорость: до 7000 MB/s<br>
+            Гарантия: 60 месяцев
+        </p>
+        <div class="price"> ̶8̶,̶5̶0̶0̶  6,970 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=301"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Накопитель 2 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/western.jpg" alt="SSD 2TB">
+        </div>
+        <h3>Western Digital Blue SSD 2TB SATA</h3>
+        <p class="product-specs">
+            Тип: SATA III<br>
+            Объем: 2TB<br>
+            Скорость: до 560 MB/s<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶9̶,̶2̶0̶0̶  7,544 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=302"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Накопитель 3 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Kingston.jpg" alt="NVMe 2TB">
+        </div>
+        <h3>Kingston KC3000 NVMe M.2 2TB</h3>
+        <p class="product-specs">
+            Тип: NVMe PCIe 4.0<br>
+            Объем: 2TB<br>
+            Скорость: до 7300 MB/s<br>
+            Гарантия: 60 месяцев
+        </p>
+        <div class="price"> ̶1̶5̶,̶8̶0̶0̶  12,956 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=303"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Накопитель 4 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Seagate.jpg" alt="HDD 4TB">
+        </div>
+        <h3>Seagate Barracuda HDD 4TB 7200RPM</h3>
+        <p class="product-specs">
+            Тип: HDD 3.5"<br>
+            Объем: 4TB<br>
+            Скорость: 7200 RPM<br>
+            Гарантия: 24 месяца
+        </p>
+        <div class="price"> ̶6̶,̶5̶0̶0̶  5,330 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=304"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Накопитель 5 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Crucial.jpg" alt="SSD 500GB">
+        </div>
+        <h3>Crucial MX500 SSD 500GB SATA</h3>
+        <p class="product-specs">
+            Тип: SATA III<br>
+            Объем: 500GB<br>
+            Скорость: до 560 MB/s<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶4̶,̶2̶0̶0̶  3,444 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=305"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Раздел: Материнские платы -->
+    <h2 class="category-title">🔌 Материнские платы</h2>
+    
+    <!-- Материнка 1 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/ASUSB760.jpg" alt="B760 Motherboard">
+        </div>
+        <h3>ASUS TUF Gaming B760-PLUS WiFi</h3>
+        <p class="product-specs">
+            Сокет: LGA 1700<br>
+            Чипсет: Intel B760<br>
+            Форм-фактор: ATX<br>
+            WiFi: Да, Bluetooth 5.2
+        </p>
+        <div class="price"> ̶1̶8̶,̶5̶0̶0̶  15,170 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=401"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Материнка 2 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/TOMAHAWK.jpg" alt="B550 Motherboard">
+        </div>
+        <h3>MSI MAG B550 TOMAHAWK</h3>
+        <p class="product-specs">
+            Сокет: AM4<br>
+            Чипсет: AMD B550<br>
+            Форм-фактор: ATX<br>
+            Слоты: 4x DDR4
+        </p>
+        <div class="price"> ̶1̶5̶,̶8̶0̶0̶  12,956 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=402"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Материнка 3 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/GigabyteZ790.jpg" alt="Z790 Motherboard">
+        </div>
+        <h3>Gigabyte Z790 AORUS ELITE AX</h3>
+        <p class="product-specs">
+            Сокет: LGA 1700<br>
+            Чипсет: Intel Z790<br>
+            Форм-фактор: ATX<br>
+            Слоты: 4x DDR5
+        </p>
+        <div class="price"> ̶2̶4̶,̶0̶0̶0̶  19,680 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=403"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Материнка 4 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/ASRock.jpg" alt="B650 Motherboard">
+        </div>
+        <h3>ASRock B650 Steel Legend WiFi</h3>
+        <p class="product-specs">
+            Сокет: AM5<br>
+            Чипсет: AMD B650<br>
+            Форм-фактор: ATX<br>
+            WiFi: Да, Bluetooth 5.3
+        </p>
+        <div class="price"> ̶2̶0̶,̶5̶0̶0̶  16,810 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=404"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Материнка 5 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Gigabyte.jpg" alt="H610 Motherboard">
+        </div>
+        <h3>Gigabyte H610M H DDR4</h3>
+        <p class="product-specs">
+            Сокет: LGA 1700<br>
+            Чипсет: Intel H610<br>
+            Форм-фактор: Micro-ATX<br>
+            Слоты: 2x DDR4
+        </p>
+        <div class="price"> ̶7̶,̶8̶0̶0̶  6,396 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=405"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Раздел: Периферия -->
+    <h2 class="category-title">⌨️ Периферия</h2>
+    
+    <!-- Периферия 1 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Razer BlackWidow V3 Mechanical Keyboard.jpg" alt="Gaming Keyboard">
+        </div>
+        <h3>Razer BlackWidow V3 Mechanical Keyboard</h3>
+        <p class="product-specs">
+            Тип: Механическая<br>
+            Переключатели: Razer Green<br>
+            Подсветка: RGB<br>
+            Гарантия: 24 месяца
+        </p>
+        <div class="price"> ̶1̶2̶,̶5̶0̶0̶  10,250 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=501"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Периферия 2 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Logitech G Pro X Superlight Wireless.jpg" alt="Gaming Mouse">
+        </div>
+        <h3>Logitech G Pro X Superlight Wireless</h3>
+        <p class="product-specs">
+            Тип: Беспроводная<br>
+            DPI: до 25,600<br>
+            Вес: 63 грамм<br>
+            Гарантия: 24 месяца
+        </p>
+        <div class="price"> ̶9̶,̶8̶0̶0̶  8,036 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=502"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Периферия 3 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/SteelSeries Arctis Nova Pro Wireless.jpg" alt="Gaming Headset">
+        </div>
+        <h3>SteelSeries Arctis Nova Pro Wireless</h3>
+        <p class="product-specs">
+            Тип: Беспроводные<br>
+            Микрофон: Съемный<br>
+            Совместимость: PC, PS5, Xbox<br>
+            Гарантия: 24 месяца
+        </p>
+        <div class="price"> ̶2̶4̶,̶0̶0̶0̶  19,680 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=503"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Периферия 4 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/ASUS TUF Gaming VG27AQ 27 1440p.jpg" alt="Gaming Monitor">
+        </div>
+        <h3>ASUS TUF Gaming VG27AQ 27" 1440p</h3>
+        <p class="product-specs">
+            Размер: 27 дюймов<br>
+            Разрешение: 2560x1440<br>
+            Частота: 165Hz<br>
+            Гарантия: 36 месяцев
+        </p>
+        <div class="price"> ̶3̶5̶,̶0̶0̶0̶  28,700 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=504"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Периферия 5 -->
+    <div class="card">
+        <div class="card-image">
+            <img src="components/Secretlab Titan Evo 2022.jpg" alt="Gaming Chair">
+        </div>
+        <h3>Secretlab Titan Evo 2022</h3>
+        <p class="product-specs">
+            Материал: Кожзам<br>
+            Регулировки: 4D подлокотники<br>
+            Макс. вес: 180кг<br>
+            Гарантия: 5 лет
+        </p>
+        <div class="price"> ̶4̶8̶,̶0̶0̶0̶  39,360 Сом<span class="discount-badge">-18%</span></div>
+        <a href="buy.html?id=505"><button>Купить сейчас</button></a>
+    </div>
+
+    <!-- Кнопка назад -->
+    <a href="index.html" class="back-btn">← Вернуться к компьютерам</a>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <p>Связь: <a href="mailto:Pulsarkg@company.com">Pulsarpckg@company.com</a> | Телефон: +996 (555) 01-27-31</p>
+            <p>© 2025 Компания "ОсОО Pulsar PC.kg". Все права защищены.</p>
+            <p>Разработка сайта: By PULSAR PC company</p>
+        </div>
+        
+        <div class="footer-buttons">
+            <a href="otz.html" class="review-btn">
+                <span class="btn-icon">⭐</span>
+                Отзывы клиентов
+            </a>
+            
+            <a href="index.html" class="home-btn">
+                <span class="btn-icon">🏠</span>
+                На главную
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Функция скрытия заголовка при скролле
+    let lastScroll = 0;
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            header.classList.remove('hide');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > 150) {
+            // Скроллим вниз - скрываем
+            header.classList.add('hide');
+        } else if (currentScroll < lastScroll) {
+            // Скроллим вверх - показываем
+            header.classList.remove('hide');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+</body>
+</html>
